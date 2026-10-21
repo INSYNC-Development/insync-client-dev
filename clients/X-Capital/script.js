@@ -985,7 +985,8 @@ function initWebinarSwiper() {
 function initUpcomingWebinarSwiper() {
   const sliderEl = document.querySelector(".swiper.is-upcoming");
 
-  if (!sliderEl) return;
+  // Ohne kommende Events zeigt die Liste nur den Leer-Hinweis (kein .swiper-wrapper).
+  if (!sliderEl || !sliderEl.querySelector(".swiper-wrapper")) return;
 
   const webinarSwiper = new Swiper(sliderEl, {
     wrapperClass: "swiper-wrapper",
@@ -2002,28 +2003,37 @@ function initHideNavOnScroll() {
 }
 
 
+// Jede Initialisierung einzeln abgesichert: Ein Fehler in einer Funktion
+// (z. B. initUpcomingWebinarSwiper ohne kommende Events) hat sonst alle
+// folgenden abgebrochen, u. a. den Team-Slider auf dem Handy.
 document.addEventListener("DOMContentLoaded", () => {
-  initHideNavOnScroll();
-  initStructureAccordion();
-  initWebinarPin();
-  initSwiperCareer();
-  initDetectScrollingDirection();
-  // processSlider();
-  initNumberOdometer();
-  initStep();
-  initProcessSliderSecond();
-  initWebinarSwiper();
-  initUpcomingWebinarSwiper();
-  initTestimonialSlider();
-  initAppSwiper();
-  initScrubProgress();
-  // initPortoSlider();
-  initTeamSlider();
-  initFeaturesWorkflow();
-  initEventCareer();
-  initHeadingAnimations();
-  emailValidation();
-  telInputValidation();
+  [
+    initHideNavOnScroll,
+    initStructureAccordion,
+    initWebinarPin,
+    initSwiperCareer,
+    initDetectScrollingDirection,
+    initNumberOdometer,
+    initStep,
+    initProcessSliderSecond,
+    initWebinarSwiper,
+    initUpcomingWebinarSwiper,
+    initTestimonialSlider,
+    initAppSwiper,
+    initScrubProgress,
+    initTeamSlider,
+    initFeaturesWorkflow,
+    initEventCareer,
+    initHeadingAnimations,
+    emailValidation,
+    telInputValidation,
+  ].forEach((init) => {
+    try {
+      init();
+    } catch (error) {
+      console.error(`${init.name}:`, error);
+    }
+  });
 });
 
 // Stripe Via JS
